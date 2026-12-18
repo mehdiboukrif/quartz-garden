@@ -201,6 +201,15 @@
   }
 
   // ------------------------------------------------------------------
+  // Images manquantes dans le dépôt : la v5 affiche « … could not be found »
+  // (comme Obsidian) ; la v4 n'affichait rien. On garde l'aspect de la v4.
+  // Liste des images à restaurer : voir PLAN-MIGRATION-QUARTZ-V5.md.
+  // ------------------------------------------------------------------
+  .internal-embed.mod-empty-attachment {
+    display: none;
+  }
+
+  // ------------------------------------------------------------------
   // Ticket 23 : pas d'espace vide en haut de la page d'accueil
   // ------------------------------------------------------------------
   body[data-slug="index"] .page-header {

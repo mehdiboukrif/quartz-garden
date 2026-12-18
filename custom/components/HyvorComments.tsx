@@ -2,7 +2,11 @@
 // Le plugin officiel « comments » de Quartz v5 ne gère que Giscus : ce composant
 // local reprend l'intégration HYVOR du site v4, avec le correctif fourni par le
 // support HYVOR (voir scripts/hyvor.inline.ts).
-import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../../quartz/components/types"
+import {
+  QuartzComponent,
+  QuartzComponentConstructor,
+  QuartzComponentProps,
+} from "../../quartz/components/types"
 // @ts-ignore
 import script from "./scripts/hyvor.inline"
 

@@ -1,12 +1,11 @@
 type IndexEntry = { title?: string; filePath?: string }
-// `fetchData` : promesse de l'index du site, déclarée par Quartz dans chaque page
-declare const fetchData: Promise<Record<string, IndexEntry>> | undefined
+// `fetchData` : promesse de l'index du site, déclarée par Quartz dans chaque page (index.d.ts)
 let index: Record<string, IndexEntry> | null = null
 
 async function loadIndex(): Promise<Record<string, IndexEntry>> {
   if (index) return index
   if (typeof fetchData !== "undefined") {
-    index = await fetchData
+    index = (await fetchData) as unknown as Record<string, IndexEntry>
   } else {
     const base = document.body.dataset.basepath ?? ""
     index = await fetch(`${base}/static/contentIndex.json`).then((r) => r.json())

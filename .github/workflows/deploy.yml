@@ -1,9 +1,21 @@
 name: Deploy Quartz site to GitHub Pages
 
+# Publication automatique à chaque push sur `main`.
+#
+# Retour arrière : onglet Actions → « Deploy Quartz site to GitHub Pages »
+# → « Run workflow », puis indiquer la version à publier dans « ref »
+# (par exemple `v4-prod-final` pour revenir au site Quartz v4).
+# Le site est republié en 2 à 3 minutes, sans toucher à l'historique git.
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Version à publier (branche, tag ou commit). Vide = main."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -16,18 +28,34 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
+          # Quartz v5 demande Node.js 22.22 ou plus récent
           node-version: 22
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
       - name: Install Dependencies
         run: npm ci
+      - name: Install Quartz plugins (Quartz v5)
+        # Étape propre à Quartz v5 : ignorée si l'on republie une version v4
+        if: hashFiles('quartz.config.yaml') != ''
+        run: npx quartz plugin install
       - name: Build Quartz
         run: npx quartz build
+      - name: Redirections des anciennes adresses (Quartz v5)
+        if: hashFiles('custom/scripts/legacy-redirects.mjs') != ''
+        run: node custom/scripts/legacy-redirects.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -38,7 +66,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
