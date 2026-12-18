@@ -231,6 +231,8 @@ La v5 lit le Markdown **exactement comme Obsidian**. La plupart des écarts sont
 
 ### Images manquantes dans le dépôt (30 images, 7 pages)
 
+> **Résolu le 18/12/2026** : les formules en image ont été converties en LaTeX et les 7 illustrations restaurées par l'auteur. Voir aussi `RELECTURE-METHODE.md`.
+
 Ces images sont référencées dans les notes mais absentes de `content/`. La v4 n'affichait rien à leur place ; la v5 affichait « … could not be found » : le message est masqué pour garder l'aspect actuel. À restaurer depuis votre coffre Obsidian si vous les avez encore (votre note Capacities du 30 octobre mentionne justement des formules en image au chapitre 13.2.1).
 
 - Accueil (`index.md`) : `Pasted image 20251119230820.png`. ⚠️ Le texte « … could not be found » apparaît aussi dans la **description de la page d'accueil** (aperçu Google et réseaux sociaux) : à corriger en restaurant l'image ou en supprimant la ligne.
