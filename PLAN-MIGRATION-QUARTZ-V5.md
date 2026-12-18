@@ -2,6 +2,14 @@
 
 _Rédigé le 18 décembre 2026, mis à jour le même jour. État : **v5 construite sur la branche `mehdi/friendly-brown-v9z7zz`, prête pour la recette. La production (www.methode3cl.com) n'a pas changé.**_
 
+## 🚀 Bascule effectuée le 18 décembre 2026
+
+www.methode3cl.com tourne sur **Quartz v5.5.0** depuis le 18/12/2026 (commit `f9bfc77a` sur `main`). Vérifié en ligne : pages, menu, navigation, commentaires HYVOR, sitemap sur www.methode3cl.com, et les 117 anciennes adresses de pages redirigent vers les nouvelles.
+
+**Retour à la v4, possible jusqu'au 12 février 2027 (8 semaines)** : GitHub → Actions → « Deploy Quartz site to GitHub Pages » → **Run workflow**, champ `ref` = `v4-prod-final` (ou le commit `29610439`, la v4 avec les images restaurées). Pour revenir à la v5 : relancer avec `ref` vide.
+
+Désormais, les modifications se font sur `main` (ou sur une branche fusionnée dans `main`) : chaque commit sur `main` publie le site.
+
 ## ✅ Avancement au 18 décembre 2026
 
 ### Décisions prises (réponses aux questions du §6)
