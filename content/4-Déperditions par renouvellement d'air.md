@@ -12,16 +12,17 @@ Données d'entrée :
 - Zone climatique
 ```
 
-Les déperditions DR par renouvellement d'air par degré d'écart entre l'intérieur et l'extérieur (W/K) sont données par la formule suivante : c
+Les déperditions DR par renouvellement d'air par degré d'écart entre l'intérieur et l'extérieur (W/K) sont données par la formule suivante :
 
 $$
 D R=\text { Hvent }+ \text { Hperm }
 $$
+
 ### Hvent
 Hvent : Déperdition thermique par renouvellement d'air due au système de ventilation par degré d'écart entre l'intérieur et l'extérieur ( $W / K$ ) :
 
 $$
-\text { Hvent }=0,34 * \text { Qvarep }{ }_{\text {conv }} * \text { Sh }
+\text { Hvent }=0{,}34 * \text { Qvarep }{ }_{\text {conv }} * \text { Sh }
 $$
 
 - Qvarep ${\text {conv }}$ : débit d'air extrait conventionnel par unité de surface habitable $\left(\mathrm{m}^{3} /\left(\mathrm{h} . \mathrm{m}^{2}\right)\right)$ (voir tableau par type de ventilation ci-après)
@@ -32,10 +33,11 @@ $$
 Hperm : déperdition thermique par renouvellement d'air due au vent par degré d'écart entre l'intérieur et l'extérieur (W/K) :
 
 $$
-\text { Hperm }=0,34 * \text { Qvinf }
+\text { Hperm }=0{,}34 * \text { Qvinf }
 $$
 
 - **Qvinf : débit d'air dû aux infiltrations liées au vent $\left(\mathrm{m}^{3} / \mathrm{h}\right)$ :**
+
 $$Q v i n f\:=\:\frac{H s p*S h*\:n_{50}*\:e}{1+\displaystyle\frac{f}{e}*\left(\frac{Q v a s o u f_{c o n v}\:-\:Q v a r e p_{c o n v}}{H s p*n_{50}}\right)^{2}}\:$$
 
 - Hsp : hauteur moyenne sous plafond (m)
@@ -60,7 +62,7 @@ $$
 - **$\mathrm{Q}_{4 \mathrm{~Pa}}$ : perméabilité sous 4 Pa de la zone $\left(\mathrm{m}^{3} / \mathrm{h}\right)$ :**
 
 $$
-Q_{4 P a}=Q_{4 P a e n v}+0,45 * S m e a_{c o n v} * S h
+Q_{4 P a}=Q_{4 P a e n v}+0{,}45 * S m e a_{c o n v} * S h
 $$
 
 - Smea conv : somme des modules d'entrée d'air sous 20 Pa par unité de surface habitable $\left(\mathrm{m}^{3} /\left(\mathrm{h} . \mathrm{m}^{2}\right)\right.$  (voir tableau par type de ventilation ci-après)
@@ -84,9 +86,9 @@ Pour les bâtiments qui ont fait l'objet d'une mesure d'étanchéité à l'air m
 
 Pour les bâtiments ou logements construits avant 1948 avec une isolation des murs et/ou du plafond (isolation de plus de $50 \%$ des surfaces), $\mathrm{Q}_{4 \mathrm{Paconv} / \mathrm{m}^{2}}=2 \mathrm{~m}^{3} /\left(\right.$ h. $\mathrm{m}^{2}$ )
 
-Pour les bâtiments ou logements construits entre 1948 et 1974 avec une isolation des murs et/ou du plafond (isolation de plus de 50% des surfaces),$\mathrm{Q}_{4 \mathrm{Paconv} / \mathrm{m}^{2}}=1,9 \mathrm{~m}^{3} /\left(\right.$ h. $\mathrm{m}^{2}$ )
+Pour les bâtiments ou logements construits entre 1948 et 1974 avec une isolation des murs et/ou du plafond (isolation de plus de 50% des surfaces),$\mathrm{Q}_{4 \mathrm{Paconv} / \mathrm{m}^{2}}=1{,}9 \mathrm{~m}^{3} /\left(\right.$ h. $\mathrm{m}^{2}$ )
 
-Pour les bâtiments ou logements construits avant 1948 et dont les menuiseries possèdent des joints, $\mathrm{Q}_{4 \text { Paconv }} / \mathrm{m}^{2}=2,5$ $\mathrm{m}^{3} /($ h.m²). On considère cette condition respectée si les menuiseries représentant plus de $50 \%$ de la surface totale possèdent des joints.
+Pour les bâtiments ou logements construits avant 1948 et dont les menuiseries possèdent des joints, $\mathrm{Q}_{4 \text { Paconv }} / \mathrm{m}^{2}=2{,}5$ $\mathrm{m}^{3} /($ h.m²). On considère cette condition respectée si les menuiseries représentant plus de $50 \%$ de la surface totale possèdent des joints.
 
 > [!NOTE] [[Etanchéité à l'air]]
 > - Seule  la  mesure  réalisée  moins  de  2  ans  avant  le  diagnostic,  par  un  opérateur  autorisé  est acceptée. L’annuaire disponible sur le site du ministère ou de Qualibat fait foi ;
@@ -141,7 +143,7 @@ Le puits climatique est considéré comme une VMC double flux faisant rentrer da
 
 Par hypothèse la température moyenne en sortie du puits canadien est de $12^{\circ} \mathrm{C}$. La température moyenne extérieure d'Octobre à Avril est de $8^{\circ} \mathrm{C}$.
 
-La modélisation du puits climatique est donc comparable à une celle d'une VMC double flux avec une correction sur les températures $\rightarrow$ correction $=\frac{\text { Tint-12 }}{\text { Tint-8 }}=0,6$ appliquée pour obtenir les valeurs présentes dans le tableau.
+La modélisation du puits climatique est donc comparable à une celle d'une VMC double flux avec une correction sur les températures $\rightarrow$ correction $=\frac{\text { Tint-12 }}{\text { Tint-8 }}=0{,}6$ appliquée pour obtenir les valeurs présentes dans le tableau.
 
 %% Faire un graphe avec les qvarep_conv sur flourish ? Voir aussi dans l'idéal un petit bout de no code pour calculer les déperditions par la ventilation%%
 

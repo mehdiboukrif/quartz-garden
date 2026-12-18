@@ -11,4 +11,4 @@ Avec :
 - GV : déperditions de l'enveloppe en $\mathrm{W} / \mathrm{K}$  (Voir partie [[3-Déperditions GV]])
 - $F_{j}$ : fraction des besoins de chauffage couverts par les apports gratuits sur le mois $j$ (voir partie [[6.1-Facteur de couverture (F)]])
 
-**Partie suivante [[3-Déperditions GV]]
+**Partie suivante** : [[3-Déperditions GV]]

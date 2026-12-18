@@ -14,7 +14,7 @@ Le facteur d'intermittence traduit les baisses temporaires de température, réa
 Il est égal au rapport entre les besoins réels, compte tenu d'un comportement moyen des occupants, et les besoins théoriques. Le facteur d'intermittence est donné par la formule :
 
 $$
-I N T=\frac{I o}{1+0,1 *(G-1)}
+I N T=\frac{I o}{1+0{,}1 *(G-1)}
 $$
 
 Avec :

@@ -8,6 +8,7 @@ Données d'entrée :
 ```
 
 La consommation annuelle d'auxiliaires de ventilation (kWhef/an) est donnée par la formule :
+
 $$C a u x=8760*{\frac{P v e n t_{m o y}}{1000}}$$
 
 Avec :$\text { Pvent }_{\text {moy }} : \ puissance \ moyenne\  des\  auxiliaires \ (W)$
@@ -34,9 +35,9 @@ $$
 
 | $\text { Pvent }_{\text {moy }}$ |                               Jusqu'à 2012                                |                                Après 2012                                 |
 | :------------------------------: | :-----------------------------------------------------------------------: | :-----------------------------------------------------------------------: |
-|    Simple Flux Auto réglable     | $0,46 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ | $0,25 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ |
-|    Simple Flux hygro réglable    | $0,46 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ | $0,25 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ |
-|    Double Flux Auto réglable     | $1,1 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$  | $0,6 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$  |
+|    Simple Flux Auto réglable     | $0{,}46 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ | $0{,}25 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ |
+|    Simple Flux hygro réglable    | $0{,}46 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ | $0{,}25 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$ |
+|    Double Flux Auto réglable     | $1{,}1 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$  | $0{,}6 \mathrm{~W}-\mathrm{ThC} /\left(\mathrm{m}^{3} / \mathrm{h}\right)$  |
 
 Les puissances d'auxiliaires des VMC basse pression sont les mêmes que pour les VMC classiques.
 
