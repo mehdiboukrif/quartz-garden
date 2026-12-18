@@ -1,0 +1,60 @@
+# Workflow du dépôt de RECETTE (mehdiboukrif/quartz-garden-recette).
+# À copier dans ce dépôt sous .github/workflows/deploy.yml.
+#
+# Il construit le site à partir du dépôt de production (quartz-garden, public)
+# et le publie sur https://mehdiboukrif.github.io/quartz-garden-recette/,
+# sans jamais toucher à www.methode3cl.com.
+#
+# Pour mettre la recette à jour : onglet Actions → « Recette » → « Run workflow ».
+name: Recette
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branche de quartz-garden à publier en recette"
+        required: true
+        default: "mehdi/friendly-brown-v9z7zz"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mehdiboukrif/quartz-garden
+          ref: ${{ inputs.ref || 'mehdi/friendly-brown-v9z7zz' }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx quartz plugin install
+      - name: Adresse de recette
+        run: sed -i 's|^  baseUrl: .*|  baseUrl: mehdiboukrif.github.io/quartz-garden-recette|' quartz.config.yaml
+      - run: npx quartz build
+      - run: node custom/scripts/legacy-redirects.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

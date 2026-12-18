@@ -1,6 +1,49 @@
 # Plan de migration : Quartz v4 → Quartz v5 (www.methode3cl.com)
 
-_Rédigé le 18 décembre 2026. État : **plan à valider**, rien n'a encore été modifié dans le site._
+_Rédigé le 18 décembre 2026, mis à jour le même jour. État : **v5 construite sur la branche `mehdi/friendly-brown-v9z7zz`, prête pour la recette. La production (www.methode3cl.com) n'a pas changé.**_
+
+## ✅ Avancement au 18 décembre 2026
+
+### Décisions prises (réponses aux questions du §6)
+
+| Question | Décision |
+| --- | --- |
+| Q1 Recette | Second dépôt GitHub `quartz-garden-recette` |
+| Q2 Adresses | Minuscules **et sans accents** (`/3-deperditions-gv/3.1-coefficient-reduction-b`), avec redirection depuis les anciennes |
+| Q3 HYVOR | Aucun vrai commentaire en production → rien à migrer |
+| Q4 Publication | Via GitHub (interface, GitHub Desktop ou Claude) |
+| Q5 Retours à la ligne | Garder l'aspect actuel |
+| Q6 Retour arrière | 8 semaines après la bascule |
+| Q7 Replit | Abandonné : fichiers supprimés |
+| Nouveau | Menu : un clic sur un chapitre le **déplie / replie seulement**, sans ouvrir de page sommaire ; la page sommaire « N éléments sous ce dossier », mal mise en page, disparaît du parcours |
+
+### Fait
+
+- [x] Site v4 actuel reconstruit à l'identique (référence pour les comparaisons, archive `public/` zippée).
+- [x] Branche de migration basée sur **Quartz v5.5.0 officiel**. Quartz est enregistré comme parent git : les prochaines mises à jour se feront avec `npx quartz upgrade`.
+- [x] Configuration réécrite : `quartz.config.yaml` (seulement les différences avec la configuration par défaut) et `quartz.ts`.
+- [x] Toutes les personnalisations du §1.3 reportées (détail plus bas).
+- [x] Composants propres au site, dans `custom/components/` :
+  - `HyvorComments` : commentaires HYVOR, avec le correctif du support HYVOR (le plugin v5 ne gère que Giscus) ;
+  - `SiteFooter` : « Slowtherm © année » (le plugin v5 impose « Créé avec Quartz ») ;
+  - `ExplorerChapterPages` : remet la note d'introduction de chaque chapitre en tête de celui-ci dans le menu.
+- [x] Menu : clic sur un chapitre = déplier / replier ; pages de dossiers sur toute la largeur et triées 9.1 … 9.10 ; un chapitre qui a sa propre note d'introduction n'affiche plus que cette note.
+- [x] Redirections : **les 135 anciennes adresses** (117 pages + dossiers) mènent à la bonne page (vérifié une par une).
+- [x] `baseUrl` corrigé en `www.methode3cl.com` (sitemap, RSS, aperçus de partage).
+- [x] Workflow de déploiement v5, avec un bouton de **retour arrière** (voir §2).
+- [x] Workflow prêt pour le dépôt de recette : `custom/recette/deploy-recette.yml`.
+- [x] Contrôles automatiques : build sans erreur (117 pages), types TypeScript OK, aucune erreur JavaScript, recherche, aperçus au survol, mode sombre, mobile, navigation SPA A → B → A avec le bon fil HYVOR.
+- [x] Comparaison visuelle des 117 pages v4 / v5 (zone de texte) : 56 pages identiques au pixel près ; les autres écarts sont listés au §7.
+
+### Reste à faire, de votre côté (≈ 10 minutes)
+
+1. **Créer le dépôt de recette** `quartz-garden-recette` (**public**, car GitHub Pages gratuit l'exige), puis y copier `custom/recette/deploy-recette.yml` sous `.github/workflows/deploy.yml`. Ou me demander de le faire une fois le dépôt créé.
+2. Dans ce dépôt : **Settings → Pages → Source : GitHub Actions**, puis **Actions → Recette → Run workflow**.
+3. **HYVOR** : console HYVOR → Settings → Websites → Allowed Domains → ajouter `mehdiboukrif.github.io` (sinon les commentaires affichent « domain not trusted » en recette).
+4. **Tag de sauvegarde** (le proxy de cette session refuse de créer des tags) : GitHub → Releases → *Draft a new release* → tag `v4-prod-final`, cible : commit `4dbdc64` (« Ticket 23 »), en joignant l'archive `site-v4-prod-final.zip`.
+5. Faire la recette avec la checklist du §5, à votre rythme.
+
+
 
 ## 🎯 Objectif (goal)
 
@@ -114,13 +157,15 @@ Dans l'ordre du tableau §1.3, **un commit par personnalisation** (avec le numé
 3. Déploiement, puis vérification immédiate : page d'accueil, 10 pages au hasard, anciennes URL, commentaires.
 
 ### Phase 5 : Surveillance et retour arrière possible (4 à 8 semaines)
-- **Retour arrière** = lancer le workflow manuel avec `v4-prod-final` (ou `v4-stable`) : le site v4 revient en 2 à 3 minutes. Grâce aux `page-id` conservés (§4), les commentaires postés entre-temps restent visibles en v4.
+- **Retour arrière** : GitHub → Actions → « Deploy Quartz site to GitHub Pages » → **Run workflow**, champ `ref` = `v4-prod-final` (ou directement le commit `4dbdc64` si le tag n'a pas été créé). Le site v4 revient en 2 à 3 minutes, sans toucher à l'historique git. Pour revenir ensuite à la v5 : relancer avec `ref` vide.
 - Suivi des erreurs 404 dans la Google Search Console.
 - À la fin de la période : on garde le tag et la release, on peut archiver `v4-stable`.
 
 ---
 
 ## 4. Point critique : les commentaires HYVOR
+
+> **Mise à jour :** il n'y a aucun vrai commentaire en production, donc rien à migrer. Le composant v5 identifie chaque fil par l'adresse v5 de la page (figée au build, identique en production et en recette).
 
 **Risque** : aujourd'hui, chaque fil de commentaires est identifié par l'adresse de la page (`page-id = window.location.pathname`, par exemple `/1-M%C3%A9thode`). En v5 les adresses passent en minuscules (`/1-méthode`). Sans précaution, **tous les fils existants seraient détachés de leur page** et les nouveaux commentaires partiraient dans des fils vides. En cas de retour à la v4, ils seraient à nouveau invisibles.
 
@@ -153,7 +198,7 @@ Si un jour vous voulez des identifiants plus propres, HYVOR permet de modifier l
 
 ---
 
-## 6. Questions à trancher avant de démarrer
+## 6. Questions tranchées (voir « Décisions prises » en tête du document)
 
 - **Q1. Où héberger la recette ?** (a) un second dépôt GitHub `quartz-garden-recette` avec sa propre page GitHub (gratuit, même technologie que la prod) ; (b) Netlify (aperçu automatique à chaque commit). → Recommandation : (a), plus proche de la prod.
 - **Q2. Nouvelles URL :** acceptez-vous le passage en minuscules (les anciennes URL redirigent automatiquement) ? Voulez-vous aussi **retirer les accents** des URL (`/1-methode` au lieu de `/1-méthode`), avec redirections également ? → Recommandation : oui aux minuscules (inévitable en v5), et retrait des accents (URL plus propres à partager). C'est le bon moment pour le faire, puisque les URL changent de toute façon.
@@ -162,3 +207,44 @@ Si un jour vous voulez des identifiants plus propres, HYVOR permet de modifier l
 - **Q5. Retours à la ligne :** on garde le rendu actuel (recommandé), ou on adopte celui d'Obsidian (chaque retour à la ligne visible) ?
 - **Q6. Durée de la période de retour arrière** après la bascule : 4 semaines ? 8 semaines ?
 - **Q7. Replit :** l'utilisez-vous encore ? Sinon, on supprime les fichiers Replit et les réglages de port 5000.
+
+---
+
+## 7. Écarts v4 → v5 constatés à la comparaison visuelle
+
+La v5 lit le Markdown **exactement comme Obsidian**. La plupart des écarts sont donc des corrections : la page ressemble davantage à ce que vous voyez dans Obsidian.
+
+| Écart | Exemple | Verdict |
+| --- | --- | --- |
+| Une formule `$$…$$` seule sur sa ligne est centrée sur sa propre ligne (en v4 : collée au texte qui suit) | 15.2.2 « Caux_dist_ch = … Avec : » | Correction |
+| Un tableau s'arrête à la première ligne qui n'en fait pas partie (en v4 : cette phrase devenait une ligne du tableau, très large) | 3.4.2 Plancher intermédiaire / mur | Correction |
+| Titre d'encadré complet : « ZOOM guide DPE » (en v4 : « ZOOM ») | 3.4.2 | Correction |
+| Fil d'Ariane avec le vrai nom du dossier : « 3-Déperditions GV » (en v4 : « 3 Déperditions GV ») | partout | Mineur |
+| Les liens vers des pages qui n'existent pas sont grisés (en v4 : lien normal vers une page 404) | 10 liens, voir ci-dessous | Correction |
+| Le menu ne défile plus tout seul jusqu'à la page ouverte (en v4, la page entière défilait de 150 px au chargement et cachait le fil d'Ariane) | partout | Correction |
+| Rubrique « Explorateur » : plus de petits chevrons parasites devant les pages des sous-dossiers | menu | Correction |
+
+### Images manquantes dans le dépôt (30 images, 7 pages)
+
+Ces images sont référencées dans les notes mais absentes de `content/`. La v4 n'affichait rien à leur place ; la v5 affichait « … could not be found » : le message est masqué pour garder l'aspect actuel. À restaurer depuis votre coffre Obsidian si vous les avez encore (votre note Capacities du 30 octobre mentionne justement des formules en image au chapitre 13.2.1).
+
+- Accueil (`index.md`) : `Pasted image 20251119230820.png`. ⚠️ Le texte « … could not be found » apparaît aussi dans la **description de la page d'accueil** (aperçu Google et réseaux sociaux) : à corriger en restaurant l'image ou en supprimant la ligne.
+- 3-Déperditions GV (intro) : `Pasted image 20241201145715.png`
+- 3.1-Coefficient réduction b : `20240830175849`, `20241124235640`, `20241124235708`, `20241124235722`
+- 12.1-Rendement d'émission (chauffage) : `20241122104631`
+- 13.2.1-Calcul du profil de charge des générateurs : 13 images `20240909233805` à `20240909234513`
+- 13.2.3-Puissances moyennes fournies et consommées : `20240909231655`, `20240909231746`
+- 16.2-Production d'électricité : 8 images `20240909232616` à `20240909232814`
+
+### Liens internes cassés (déjà présents en v4)
+
+- 0-Sommaire → « 00-Sommaire », « 14.1.3-ECS par accumulateur gaz » (ancien chemin), « 17-DPE dans le collectif »
+- 15.2-Auxiliaires de distribution → 15.2.1, 15.2.2, 15.2.3 (ancien chemin « 3CL 2021/… »)
+- 9.1.1-Consommation de chauffage → 15.2.3 (ancien chemin)
+- 3-Déperditions GV → « Lexique - guide CEREMA juillet 2024 v3 »
+- 3.4.5-Menuiserie et mur → « Dimensions des ponts thermiques »
+- 4-Déperditions par renouvellement d'air → « Étanchéité à l'air »
+
+### Coquille repérée
+
+- 2-Besoin de chauffage : `**Partie suivante` (gras jamais fermé, les `**` s'affichent). Même chose en v4.
