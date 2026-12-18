@@ -1,4 +1,4 @@
-# 3 Calcul des déperditions de l'enveloppe GV 
+# 3 Calcul des déperditions de l'enveloppe GV
 
  ```
 Données d'entrée :
@@ -9,7 +9,9 @@ Données d'entrée :
  
 La somme GV des déperditions par les parois et par renouvellement d'air (W/K) s'exprime de la manière suivante :
 
-$$G V=D P m u r ~+D P p l a n c h e r_{\_} b a s+D P p l a n c h e r_{-} h a u t+D P m e n u i s e r i e+P T+D R$$
+$$
+GV=DPmur+DPplancher\_bas+DPplancher\_haut+DPmenuiserie+PT+DR
+$$
 
 Avec :
 
@@ -17,13 +19,27 @@ Avec :
 - DR : déperditions par le renouvellement d'air (W/K) ([[4-Déperditions par renouvellement d'air|voir partie 4]])
 - DPparoi : déperdition par la paroi (W/K) :
 
-$$\begin{array}{c}{{D P m u r=\displaystyle\sum_{i}b_{i}\ast\,S m u r_{i}\ast\,U m u r_{i}}}\\ {{\nonumber}}\\ {{D P p l a n c h e r\_b a s=\displaystyle\sum_{i}b_{i}\ast\,S p b_{i}\ast\,U p b_{i}}}\\ {{\nonumber}}\\ {{\nonumber}}\\ {{D P p l a n c h e r\_h a u t=\displaystyle\sum_{i}b_{i}\ast\,S p h_{i}\ast\,U p h_{i}}}\\ {{\nonumber}}\\ {{\nonumber}}\\ {{D P m e n u i s e r i e=\displaystyle\sum_{i}b_{i}\ast\,S m e n u i s e r i e_{i}\ast\,U m e n s u i s e r i e_{i}}}\end{array}$$
+$$
+DPmur=\sum_{i}b_{i}\times Smur_{i}\times Umur_{i}
+$$
+
+$$
+DPplancher\_bas=\sum_{i}b_{i}\times Spb_{i}\times Upb_{i}
+$$
+
+$$
+DPplancher\_haut=\sum_{i}b_{i}\times Sph_{i}\times Uph_{i}
+$$
+
+$$
+DPmenuiserie=\sum_{i}b_{i}\times Smenuiserie_{i}\times Umenuiserie_{i}
+$$
 
 Avec :
 
-- $b_{i}:$ coefficient de réduction des déperditions pour la paroi i ([[3.1-Coefficient réduction b|voir partie 3.1]])
-- Sparoi $i$ : surface de la paroi déperditive i $\left(\mathrm{m}^{2}\right)$
-- Uparoi $i_{i}$ : coefficient de transmission thermique de la paroi i $\left(\mathrm{W} /\left(\mathrm{m}^{2} . \mathrm{K}\right)\right)$ (voir [[3.2-U des parois opaques|partie 3.2]] et [[3.3-U parois vitrées et portes|partie 3.3]] )
+- $b_{i}$ : coefficient de réduction des déperditions pour la paroi i ([[3.1-Coefficient réduction b|voir partie 3.1]])
+- $Sparoi_{i}$ : surface de la paroi déperditive i (m²)
+- $Uparoi_{i}$ : coefficient de transmission thermique de la paroi i (W/(m².K)) (voir [[3.2-U des parois opaques|partie 3.2]] et [[3.3-U parois vitrées et portes|partie 3.3]] )
 
 On appelle menuiserie l'ensemble vitrage-protection solaire des fenêtres, portes-fenêtres et portes.
 

@@ -14,13 +14,13 @@ Le facteur d'intermittence traduit les baisses temporaires de température, réa
 Il est égal au rapport entre les besoins réels, compte tenu d'un comportement moyen des occupants, et les besoins théoriques. Le facteur d'intermittence est donné par la formule :
 
 $$
-I N T=\frac{I o}{1+0{,}1 *(G-1)}
+INT = \frac{Io}{1 + 0{,}1 \times (G - 1)}
 $$
 
 Avec :
 
 $$
-G=\frac{G V}{H s p * S h}
+G = \frac{GV}{Hsp \times Sh}
 $$
 
 - GV : déperditions annuelles de l'enveloppe (W/K) (déterminé en [[3-Déperditions GV]])
@@ -152,7 +152,7 @@ L'équipement d'intermittence peut être :
 
 Un plancher chauffant avec une régulation zone jour/zone nuit peut être associée à une régulation pièce par pièce.
 
-Un poêle sera modélisé comme un radiateur/convecteur pour la détermination de l'intermittence
+Un poêle sera modélisé comme un radiateur/convecteur pour la détermination de l'intermittence.
 
 Un système de chauffage divisé est un système pour lequel la génération et l'émission sont confondues. C'est le cas des convecteurs électriques, planchers chauffants électriques, ...
 

@@ -1,6 +1,6 @@
 # 10-Calcul de la consommation de froid (Cfr)
 
-Les besoins et consommation en froid sont calculés pour un comportement conventionnel (consigne de refroidissement à $28^{\circ} \mathrm{C}$) et pour un comportement dépensier (consigne de refroidissement à $26^{\circ} \mathrm{C}$).
+Les besoins et consommation en froid sont calculés pour un comportement conventionnel (consigne de refroidissement à 28 °C) et pour un comportement dépensier (consigne de refroidissement à 26 °C).
 
 Quel que soit le comportement, la méthode de calcul suivante s'applique.
 

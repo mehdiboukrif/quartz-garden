@@ -1,4 +1,4 @@
-[[14.1.3-ECS par Accumulateur gaz]]
+[[14.1-Générateurs d'ECS à combustion]]
 [[14.1.1-ECS par chauffe-eau gaz instantané]]
 [[14.1.2-ECS par chaudière gaz, fioul, bois]]
 [[14.1.3-ECS par Accumulateur gaz]]

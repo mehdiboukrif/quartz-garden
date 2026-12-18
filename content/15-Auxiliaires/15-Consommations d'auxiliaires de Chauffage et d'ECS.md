@@ -4,12 +4,16 @@ Les consommations des auxiliaires des installations de chauffage, de refroidisse
 
 Consommation des auxiliaires des installations de chauffage :
 
-$$C a u x_{-}c h=C a u x_{-}g e n_{-}c h+C a u x_{-}d i s t_{-}c h$$
+$$
+Caux\_ch = Caux\_gen\_ch + Caux\_dist\_ch
+$$
 
 Avec :
 - Caux_gen_ch : consommation annuelle des auxiliaires de génération de l'installation de chauffage (Wh) :
 
-$$C a u x_{-}g e n_{-}c h=Q_{a u x_{-}g_{-}c h}\,$$
+$$
+Caux\_gen\_ch = Qaux\_g\_ch
+$$
 
 - Qaux_g_ch : consommation annuelle des auxiliaires de génération de l'installation de chauffage (Wh)
 
@@ -17,29 +21,35 @@ $$C a u x_{-}g e n_{-}c h=Q_{a u x_{-}g_{-}c h}\,$$
 
 Consommation des auxiliaires des installations d'ECS :
 
-$$C a u x_{-}e c s=C a u x_{-}g e n_{-}e c s+C a u x_{-}d i s t_{-}e c s$$
+$$
+Caux\_ecs = Caux\_gen\_ecs + Caux\_dist\_ecs
+$$
 
 Avec :
 - Caux_gen_ecs : consommation annuelle des auxiliaires de génération de l'installation d'ECS (Wh)
 
-$$C a u x_{-}g e n_{-}e c s=Q_{a u x_{-}g_{-}e c s}$$
+$$
+Caux\_gen\_ecs = Qaux\_g\_ecs
+$$
 
 - Qaux_g_ecs : consommation annuelle des auxiliaires de génération de l'installation d'ECS (Wh)
 
 - Caux_dist_ecs : consommation annuelle des auxiliaires de distribution de l'installation d'ECS (Wh) :
 
-$$C a u x_{-}d i s t_{-}e c s=Q_{c i r_{-}b}+Q_{t r a c}$$
+$$
+Caux\_dist\_ecs = Qcir\_b + Qtrac
+$$
 
-- $Q_{c i r_{-}b}$ : consommation annuelle du circulateur de bouclage (Wh)
-- $\mathrm{Q}_{\text {trac }}$ : consommation annuelle du traceur (Wh)
-
+- Qcir_b : consommation annuelle du circulateur de bouclage (Wh)
+- Qtrac : consommation annuelle du traceur (Wh)
 
 Les consommations des auxiliaires de distribution de chauffage et d'ECS sont prises nulles pour les installations individuelles en l'absence d'un circulateur externe au générateur.
 
-
 Pour les installations de refroidissement, les consommations des auxiliaires de génération sont prises en compte dans le SEER (EER). Seules les consommations des auxiliaires de distribution sont donc à comptabiliser :
 
-$$C a u x_{-}f r=C a u x_{-}d i s t_{-}f r$$
+$$
+Caux\_fr = Caux\_dist\_fr
+$$
 
 Avec :
 - Caux_dist_fr : consommation annuelle des auxiliaires de distribution de l'installation de refroidissement (Wh)

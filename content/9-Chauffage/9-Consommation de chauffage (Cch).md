@@ -11,9 +11,9 @@
 
 > [!Guide DPE CEREMA]
 > Les règles de priorisation d’accès à la donnée sont à respecter (visuel, document justificatif, valeur par défaut). 
-Les relevés suivants sont interdits : 
+> Les relevés suivants sont interdits : 
 >- Toutes actions destructives, intégrant le démontage des chaudières par exemple.
-Si vous ne pouvez pas obtenir de documentation et que vous ne pouvez pas accéder à certains équipements (en collectif notamment), il est important de choisir alors les valeurs par défaut. 
+> Si vous ne pouvez pas obtenir de documentation et que vous ne pouvez pas accéder à certains équipements (en collectif notamment), il est important de choisir alors les valeurs par défaut. 
 >
 > Précisions sur les équipements de chauffage :  
 > - Cascade de deux générateurs : 
