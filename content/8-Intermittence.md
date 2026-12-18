@@ -1,5 +1,9 @@
 # 8 Modélisation de l'intermittence
 
+> [!info] Évolution au 1er janvier 2027 : [[Arrêté du 7 décembre 2026 - Nouvelles technologies|arrêté du 7 décembre 2026]]
+> Nouvelle régulation prédictive du chauffage (anticipation, adaptation aux prévisions météo) et nouveaux tableaux de I0.
+> Valeurs à confirmer sur le texte officiel : cette page présente encore la méthode d'octobre 2021.
+
 >   Données d'entrée
 > - Type de bâtiment
 > - Type de chauffage (divisé, central)
@@ -103,7 +107,6 @@ Une maison individuelle branchée sur un réseau collectif de fourniture d'éner
 |                           **Sans**                           |     Radiateur      |  0,96  |                       0,95                        |                      0,94                      |                        -                         |                                       -                                       |
 |                           **Sans**                           | Plafond chauffant  |  0,96  |                       0,95                        |                      0,94                      |                        -                         |                                       -                                       |
 |                           **Sans**                           | Plancher chauffant |  0,97  |                       0,96                        |                      0,95                      |                        -                         |                                       -                                       |
-
 
 ## Facteur I0 Pour les immeubles collectifs avec chauffage collectif
 ### Absence de comptage individuel

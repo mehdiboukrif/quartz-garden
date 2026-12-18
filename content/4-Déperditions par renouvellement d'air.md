@@ -1,5 +1,9 @@
 # 4-Déperditions par renouvellement d'air 
 
+> [!info] Évolution au 1er janvier 2027 : [[Arrêté du 7 décembre 2026 - Nouvelles technologies|arrêté du 7 décembre 2026]]
+> La ligne « Ventilation par ouverture des fenêtres » devient « Aération par ouverture des fenêtres » et Hperm intègre l'aération en plus du vent (débit conventionnel d'aération annoncé : 1,2 m³/(h.m²)).
+> Valeurs à confirmer sur le texte officiel : cette page présente encore la méthode d'octobre 2021.
+
 ```
 Données d'entrée :
 - Type de bâtiment
