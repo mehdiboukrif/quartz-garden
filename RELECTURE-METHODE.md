@@ -52,5 +52,4 @@ Les 936 lignes des tableaux climatiques (18.2 à 18.5) ont été comparées une 
 
 ## Encore à faire de votre côté
 
-- **3 liens vers des notes jamais publiées** : « Lexique - guide CEREMA juillet 2024 v3 » (depuis 3-Déperditions GV), « Dimensions des ponts thermiques » (depuis 3.4.5), « Étanchéité à l'air » (depuis 4). À publier, ou à retirer.
-- Dans l'encadré « Guide DPE CEREMA » de « 9-Consommation de chauffage (Cch) », la phrase « Si vous ne pouvez pas obtenir de documentation et que vous ne pouvez pas accéder à certains équipements (en collectif notamment), » s'arrête net : la fin semble manquer.
+Rien : les 3 liens vers des notes non publiées ont été retirés et la phrase de l'encadré CEREMA (chapitre 9) a été complétée d'après le Guide DPE v3 du Cerema (juillet 2024).

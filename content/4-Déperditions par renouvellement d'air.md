@@ -92,7 +92,7 @@ Pour les bâtiments ou logements construits entre 1948 et 1974 avec une isolatio
 
 Pour les bâtiments ou logements construits avant 1948 et dont les menuiseries possèdent des joints, $Q_{4Paconv/m^{2}} = 2{,}5$ m³/(h.m²). On considère cette condition respectée si les menuiseries représentant plus de 50 % de la surface totale possèdent des joints.
 
-> [!NOTE] [[Etanchéité à l'air]]
+> [!NOTE] Étanchéité à l'air
 > - Seule  la  mesure  réalisée  moins  de  2  ans  avant  le  diagnostic,  par  un  opérateur  autorisé  est acceptée. L’annuaire disponible sur le site du ministère ou de Qualibat fait foi ;
 
 |                       Type de ventilation                       | $Qvarep_{conv}$ (m³/(h.m²)) | $Qvasouf_{conv}$ (m³/(h.m²)) | $Smea_{conv}$ (m³/(h.m²)) |

@@ -76,7 +76,6 @@ La surface prise en compte pour l'établissement du DPE est la surface habitable
 
 
 
-[[Lexique - Guide CEREMA-Juillet 2024-V3]]
 
 
 ![[Pasted image 20241201151645.png]]
