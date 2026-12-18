@@ -42,7 +42,8 @@ jobs:
       - run: npm ci
       - run: npx quartz plugin install
       - name: Adresse de recette
-        run: sed -i 's|^  baseUrl: .*|  baseUrl: mehdiboukrif.github.io/quartz-garden-recette|' quartz.config.yaml
+        run: |
+          sed -i 's|^  baseUrl: .*|  baseUrl: mehdiboukrif.github.io/quartz-garden-recette|' quartz.config.yaml
       - run: npx quartz build
       - run: node custom/scripts/legacy-redirects.mjs
       - uses: actions/upload-pages-artifact@v3
