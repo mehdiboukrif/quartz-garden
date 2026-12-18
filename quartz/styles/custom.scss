@@ -234,3 +234,20 @@
     margin-bottom: 0;
   }
 }
+
+// ------------------------------------------------------------------
+// TEMPORAIRE (relecture de la mise à jour 2027) : encadrés jaunes
+// « Modifié au 1er janvier 2027 ». À retirer avec le surlignage.
+// ------------------------------------------------------------------
+.callout[data-callout="maj2027"] {
+  --color: #9a6b00;
+  --border: #e6c200;
+  --bg: #fff6bf;
+  --callout-icon: var(--callout-icon-warning);
+}
+
+:root[saved-theme="dark"] .callout[data-callout="maj2027"] {
+  --color: #f2d15c;
+  --border: #b38f00;
+  --bg: #4a3f0a;
+}

@@ -1,3 +1,6 @@
+> [!maj2027] Relecture en cours
+> Mise à jour de la méthode au 1er janvier 2027 : voir [[Relecture des modifications 2027 (temporaire)|la page de relecture des modifications]].
+
 ![[Pasted image 20251119230820.png|500]]
 
 ==Le but de de ce site est de rendre plus lisible et compréhensible la méthode de calcul 3CL 2021.==
