@@ -1,0 +1,10 @@
+{
+  "_doc": "Pages supprimées ou déplacées : ancien chemin (dans content/, sans .md) → nouvelle adresse (slug v5). Lu par legacy-redirects.mjs.",
+  "15-Auxiliaires/15.1-Auxiliaires de génération": "15-auxiliaires/15.1-auxiliaires-de-generation/",
+  "15-Auxiliaires/15.1.1-Auxiliaires de génération de chauffage": "15-auxiliaires/15.1-auxiliaires-de-generation/15.1.1-auxiliaires-de-generation-de-chauffage",
+  "15-Auxiliaires/15.1.2-Auxiliaires de génération d'ECS": "15-auxiliaires/15.1-auxiliaires-de-generation/15.1.2-auxiliaires-de-generation-d'ecs",
+  "15-Auxiliaires/15.2-Auxiliaires de distribution": "15-auxiliaires/15.2-auxiliaires-de-distribution/",
+  "15-Auxiliaires/15.2.1-Puissance des circulateurs de chauffage": "15-auxiliaires/15.2-auxiliaires-de-distribution/15.2.1-puissance-des-circulateurs-de-chauffage",
+  "15-Auxiliaires/15.2.2-Auxiliaires de distribution de chauffage": "15-auxiliaires/15.2-auxiliaires-de-distribution/15.2.2-auxiliaires-de-distribution-de-chauffage",
+  "15-Auxiliaires/15.2.3-Auxiliaires de distribution d'ECS": "15-auxiliaires/15.2-auxiliaires-de-distribution/15.2.3-auxiliaires-de-distribution-d'ecs"
+}

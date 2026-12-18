@@ -6,7 +6,7 @@
 
 Dernière mise à jour - Octobre 2021
 
-- [[00-Sommaire]]
+- [[00-Arrêté du 8 octobre 2021]]
 - [[1-Méthode]]
 - [[2-Besoin de chauffage]]
 - [[3-Déperditions GV]]
@@ -86,7 +86,7 @@ Dernière mise à jour - Octobre 2021
   - [[14.1-Générateurs d'ECS à combustion]]
     - [[14.1.1-ECS par chauffe-eau gaz instantané]]
     - [[14.1.2-ECS par chaudière gaz, fioul, bois]]
-    - [[methode3CL/DigitalGarden_3CL/Méthode 3CL 2021/14.1.3-ECS par Accumulateur gaz]]
+    - [[14.1.3-ECS par Accumulateur gaz]]
   - [[14.2-ECS par Chauffe-eau thermodynamique à accumulation]]
   - [[14.3-ECS par Réseau de chaleur]]
 - [[15-Consommations d'auxiliaires de Chauffage et d'ECS]]
@@ -100,7 +100,7 @@ Dernière mise à jour - Octobre 2021
 - [[16-Consommation d'éclairage et production d'électricité]]
   - [[16.1-Consommation d'éclairage (Cecl)]]
   - [[16.2-Production d'électricité]]
-- [[17-DPE dans le collectif]]
+- 17-DPE dans le collectif
   - [[17.1-Génération d'un DPE à l'immeuble]]
   - [[17.2-Génération d'un DPE à l'appartement]]
   - [[17.3-Chauffage collectif alimentant plusieurs immeubles]]
