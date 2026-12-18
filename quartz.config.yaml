@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+#
+# Configuration du site www.methode3cl.com (Quartz v5).
+# Ce fichier ne contient que les différences avec la configuration par défaut
+# de Quartz (quartz.config.default.yaml), grâce à `extends: default`.
+# Réglages avancés (fonctions de tri, commentaires HYVOR) : voir quartz.ts.
+extends: default
+
+configuration:
+  pageTitle: "3CL 2021"
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: true
+  analytics: null
+  locale: fr-FR
+  baseUrl: www.methode3cl.com
+  # URL sans accents : /3-deperditions-gv au lieu de /3-déperditions-gv.
+  # Quartz écrit une redirection depuis chaque ancienne adresse.
+  slugs:
+    stripDiacritics: true
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Inter
+      body: Inter
+      code: IBM Plex Mono
+    # Couleurs du site v4 (on ne reprend pas les nouvelles couleurs de la v5)
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#e5e5e5"
+        gray: "#b8b8b8"
+        darkgray: "#333333"
+        dark: "#1a1a1a"
+        secondary: "#6a8695"
+        tertiary: "#6a8695"
+        highlight: rgba(106, 134, 149, 0.1)
+        textHighlight: "#ffff0088"
+      darkMode:
+        light: "#161618"
+        lightgray: "#393639"
+        gray: "#646464"
+        darkgray: "#d4d4d4"
+        dark: "#ebebec"
+        secondary: "#7b97aa"
+        tertiary: "#84a59d"
+        highlight: rgba(143, 159, 169, 0.15)
+        textHighlight: "#b3aa0288"
+
+plugins:
+  # --- Rendu du Markdown : garder l'aspect de la v4 ---
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    options:
+      # Un simple retour à la ligne = une espace (comme en v4)
+      strictLineBreaks: true
+      # Pas de <div> autour de chaque bloc (le CSS du site cible `article > p`)
+      blockWrappers: false
+
+  # --- Pages : pas de titre ni de métadonnées en haut des pages (Ticket 7) ---
+  - source: "@quartz-community/article-title"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  # Liens courts : pas utilisés sur ce site
+  - source: "@quartz-community/short-permalinks"
+    enabled: false
+
+  # --- Menu de gauche (Tickets 4, 13, 18) ---
+  - source: "@quartz-community/explorer"
+    options:
+      # Cliquer sur un chapitre déplie / replie le menu, sans ouvrir de page sommaire
+      folderClickBehavior: collapse
+      folderDefaultState: collapsed
+      useSavedState: false
+      # Ordre naturel par titre, dossiers et pages mélangés (1, 2, 3, … 10, 11)
+      sort:
+        - title
+
+  # --- Graphe (Ticket 2) ---
+  - source: "@quartz-community/graph"
+    options:
+      localGraph:
+        drag: true
+        zoom: true
+        depth: 1
+        scale: 1.1
+        repelForce: 0.8
+        centerForce: 0.3
+        linkDistance: 50
+        fontSize: 0.3
+        opacityScale: 1
+        showTags: true
+      globalGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 0.9
+        repelForce: 0.8
+        centerForce: 0.3
+        linkDistance: 50
+        fontSize: 0.4
+        opacityScale: 0.8
+        showTags: true
+        enableRadial: false
+
+  # --- Pied de page : remplacé par le composant local « Slowtherm © année » (voir quartz.ts) ---
+  - source: "@quartz-community/footer"
+    enabled: false
+
+  # --- Commentaires : remplacés par le composant HYVOR local (voir quartz.ts) ---
+  - source: "@quartz-community/comments"
+    enabled: false
+
+  # --- Pages de dossiers ---
+  - source: "@quartz-community/folder-page"
+    options:
+      showFolderCount: true
+      showSubfolders: true

@@ -1,129 +1,219 @@
-@use "./base.scss";
+@use "./variables.scss" as *;
 
-// Ticket 1 : Design inspiré de methode3cl.com
+// Personnalisations du site www.methode3cl.com
+//
+// Tout est placé dans la couche `quartz-base`, celle des styles de Quartz :
+// les règles s'appliquent alors selon leur spécificité, exactement comme
+// dans la v4 du site (où custom.scss était ajouté après base.scss).
+// Sans cette couche, Quartz v5 donnerait priorité absolue à chaque règle
+// ci-dessous, ce qui changerait l'aspect de certains éléments (titre du site…).
 
-// Callouts : style plus neutre, similaire à Obsidian Publish
-.callout[data-callout="info"],
-.callout[data-callout="note"] {
-  background-color: rgba(106, 134, 149, 0.1);
-  border-left: 4px solid #6a8695;
-}
-
-// Ajuster le titre principal du site
-.page-title a {
-  font-size: 1.8rem;
-}
-
-// Ticket 4 : Amélioration de la barre latérale (menu)
-
-// Effet de survol sur les éléments de fichier (liens)
-.explorer-content ul li > a {
-  display: block;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border-left: 3px solid transparent;
-  transition: background-color 0.15s ease, border-left-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--highlight);
-    border-left-color: var(--secondary);
+@layer quartz-base {
+  // ------------------------------------------------------------------
+  // Typographie (Ticket 16, issue #21) — reprise des réglages de base.scss v4
+  // ------------------------------------------------------------------
+  .center article > h1,
+  .center article > .markdown-preview-view > h1 {
+    font-size: 1.3rem;
   }
-}
 
-// Effet de survol sur les dossiers (folder-container)
-.folder-container {
-  padding: 2px 6px;
-  border-radius: 4px;
-  border-left: 3px solid transparent;
-  transition: background-color 0.15s ease, border-left-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--highlight);
-    border-left-color: var(--secondary);
+  h1 {
+    font-size: 1.3rem;
   }
-}
 
+  h2 {
+    font-size: 1.125rem;
+  }
 
-// Ticket 6 : Ajustement du design du menu et des marges
+  h3 {
+    font-size: 1.05rem;
+  }
 
-// Réduction de la taille du titre sur mobile pour qu'il tienne sur une ligne
-@media all and (max-width: 600px) {
+  h4,
+  h5,
+  h6 {
+    font-size: 0.9rem;
+  }
+
+  // Interligne des tableaux réduit de 2rem à 1rem
+  .table-container > table > * {
+    line-height: 1rem;
+  }
+
+  // ------------------------------------------------------------------
+  // Ticket 1 : design inspiré de methode3cl.com
+  // ------------------------------------------------------------------
+
+  // Callouts info / note : style plus neutre, comme Obsidian Publish
+  .callout[data-callout="info"],
+  .callout[data-callout="note"] {
+    background-color: rgba(106, 134, 149, 0.1);
+    border-left: 4px solid #6a8695;
+  }
+
+  // Titre principal du site
   .page-title a {
-    font-size: 1.2rem;
+    font-size: 1.8rem;
   }
-}
 
-// Réduction des marges supérieures - contenu principal
-.center {
-  padding-top: 1rem !important;
-}
+  // ------------------------------------------------------------------
+  // Tickets 4 et 18 : menu de gauche (explorateur)
+  // ------------------------------------------------------------------
 
-// Réduction des marges supérieures - barre latérale gauche
-.sidebar.left {
-  padding-top: 1rem !important;
-}
+  // Titre « Explorateur » masqué : le menu est toujours affiché (Ticket 7)
+  .explorer .title-button.desktop-explorer {
+    display: none;
+  }
 
-// Réduction des marges supérieures - barre latérale droite
-.sidebar.right {
-  padding-top: 1rem !important;
-}
+  // (préfixe .explorer : les styles du plugin Explorer sont chargés après ce fichier)
+  .explorer .explorer-content ul li > a {
+    color: var(--darkgray);
+    opacity: 0.85;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4rem;
 
-// Ticket 10 : Tableaux plus compacts avec grille complète
+    &.active {
+      opacity: 1;
+      color: var(--tertiary);
+    }
+  }
 
-table {
-  font-size: 0.85rem;
-  line-height: 1.2;
-  border-collapse: collapse;
-}
+  .explorer .folder-container {
+    font-size: 1rem;
+    font-weight: 400;
 
-th, td {
-  border: 1px solid var(--lightgray);
-  padding: 4px 8px;
-}
+    & div > a,
+    & div > button span {
+      color: var(--dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4rem;
+    }
+  }
 
-th {
-  font-weight: 600;
-}
+  // Effet de survol sur les pages
+  .explorer-content ul li > a {
+    display: block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition:
+      background-color 0.15s ease,
+      border-left-color 0.15s ease;
 
-// Ticket 14 : Masquer les dates dans les folder pages
-.page-listing .meta {
-  display: none;
-}
+    &:hover {
+      background-color: var(--highlight);
+      border-left-color: var(--secondary);
+    }
+  }
 
-.page-listing .section {
-  grid-template-columns: 3fr 1fr;
-}
+  // Effet de survol sur les dossiers
+  .explorer .folder-container {
+    padding: 2px 6px;
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition:
+      background-color 0.15s ease,
+      border-left-color 0.15s ease;
 
-// Ticket 7 : Normalisation des tailles de police des titres H1–H4 (issue #21)
-// https://github.com/mehdiboukrif/quartz-garden/issues/21
-h1, article h1 {
-  font-size: 18px;
-}
+    &:hover {
+      color: var(--dark);
+      background-color: var(--highlight);
+      border-left-color: var(--secondary);
+    }
+  }
 
-h2 {
-  font-size: 16px;
-}
+  // ------------------------------------------------------------------
+  // Ticket 6 : menu et marges
+  // ------------------------------------------------------------------
 
-h3 {
-  font-size: 14px;
-}
+  // Titre du site sur une ligne sur mobile
+  @media all and (max-width: 600px) {
+    .page-title a {
+      font-size: 1.2rem;
+    }
+  }
 
-h4 {
-  font-size: 12px;
-}
+  // Marges supérieures réduites
+  .center,
+  .sidebar.left,
+  .sidebar.right {
+    padding-top: 1rem !important;
+  }
 
-// Ticket 8 : Supprimer l'espace vide en haut de la page d'accueil
-body[data-slug="index"] .page-header {
-  display: none;
-}
+  // ------------------------------------------------------------------
+  // Ticket 10 : tableaux compacts avec grille complète
+  // ------------------------------------------------------------------
+  table {
+    font-size: 0.85rem;
+    line-height: 1.2;
+    border-collapse: collapse;
+  }
 
-// Supprimer le padding-top du .center sur la page d'accueil
-body[data-slug="index"] .center {
-  padding-top: 0 !important;
-}
+  th,
+  td {
+    border: 1px solid var(--lightgray);
+    padding: 4px 8px;
+  }
 
-// Supprimer la marge du premier paragraphe de l'article (page d'accueil)
-body[data-slug="index"] article > p:first-child {
-  margin-top: 0;
-  margin-bottom: 0;
+  th {
+    font-weight: 600;
+  }
+
+  // ------------------------------------------------------------------
+  // Ticket 14 : pages de dossiers sans dates
+  // ------------------------------------------------------------------
+  .page-listing .meta {
+    display: none;
+  }
+
+  // Sans la colonne des dates, le titre prenait la colonne étroite de la grille
+  // et passait à la ligne tous les deux mots : une seule colonne pleine largeur.
+  .page-listing li.section-li > .section {
+    grid-template-columns: 1fr auto;
+  }
+
+  // Chapitre avec note d'introduction : on affiche la note seule, sans la liste
+  // automatique « N éléments sous ce dossier » (la note contient déjà ses liens).
+  .popover-hint:has(> article > .markdown-preview-view > *) > .page-listing {
+    display: none;
+  }
+
+  // ------------------------------------------------------------------
+  // Ticket 7 / issue #21 : tailles des titres H1–H4
+  // ------------------------------------------------------------------
+  h1,
+  article h1 {
+    font-size: 18px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  h3 {
+    font-size: 14px;
+  }
+
+  h4 {
+    font-size: 12px;
+  }
+
+  // ------------------------------------------------------------------
+  // Ticket 23 : pas d'espace vide en haut de la page d'accueil
+  // ------------------------------------------------------------------
+  body[data-slug="index"] .page-header {
+    display: none;
+  }
+
+  body[data-slug="index"] .center {
+    padding-top: 0 !important;
+  }
+
+  body[data-slug="index"] article > p:first-child,
+  body[data-slug="index"] article > .markdown-preview-view > p:first-child {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
 }
