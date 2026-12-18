@@ -161,6 +161,14 @@
     font-weight: 600;
   }
 
+  // Tableaux très larges (9 colonnes ou plus, ex. tableaux I0 de 2027) :
+  // pas de largeur minimale par colonne, pour tenir dans la colonne de texte.
+  table:has(tr > :nth-child(9)) th,
+  table:has(tr > :nth-child(9)) td {
+    min-width: 0;
+    padding: 4px 5px;
+  }
+
   // ------------------------------------------------------------------
   // Ticket 14 : pages de dossiers sans dates
   // ------------------------------------------------------------------

@@ -4,7 +4,9 @@
 
 (Logements existants)
 
-Dernière mise à jour - Octobre 2021
+Dernière mise à jour - Janvier 2027
+
+%% Arrêté du 7 décembre 2026, article 1er, I : « Octobre 2021 » remplacé par « Janvier 2027 ». %%
 
 - [[00-Arrêté du 8 octobre 2021]]
 - [[1-Méthode]]

@@ -1,9 +1,5 @@
 # 8 Modélisation de l'intermittence
 
-> [!info] Évolution au 1er janvier 2027 : [[Arrêté du 7 décembre 2026 - Nouvelles technologies|arrêté du 7 décembre 2026]]
-> Nouvelle régulation prédictive du chauffage (anticipation, adaptation aux prévisions météo) et nouveaux tableaux de I0.
-> Valeurs à confirmer sur le texte officiel : cette page présente encore la méthode d'octobre 2021.
-
 >   Données d'entrée
 > - Type de bâtiment
 > - Type de chauffage (divisé, central)
@@ -31,114 +27,108 @@ $$
 - Sh : surface habitable (m²)
 - Hsp : hauteur moyenne sous plafond (m)
 
-## Facteur I0 - maisons individuelles - (chauffage individuel)
+## Facteur I0 - maisons individuelles (chauffage individuel)
 
-### Chauffage divisé
-#### Inertie légère ou moyenne
 **Équipements d'intermittence**
 
-| Type de Régulation | Type Chauffage             | Absent | Central sans <br> minimum de <br>température | Central avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température et <br> détection de <br> présence |
-| ------------------ | -------------------------- | :----: | :------------------------------------------: | :------------------------------------------: | :--------------------------------------------: | :-------------------------------------------------------------------------------: |
-| Pièce par pièce    | Air soufflé                |  0,84  |                     0,83                     |                     0,81                     |                      0,77                      |                                       0,75                                        |
-| Pièce par pièce    | Radiateur / <br>Convecteur |  0,84  |                     0,83                     |                     0,81                     |                      0,77                      |                                       0,75                                        |
-| Pièce par pièce    | Plafond chauffant          |  0,84  |                     0,83                     |                     0,81                     |                      0,77                      |                                       0,75                                        |
-| Pièce par pièce    | Plancher chauffant         |  0,90  |                     0,89                     |                     0,88                     |                      0,86                      |                                         -                                         |
+### Inertie légère ou moyenne
 
-#### Inertie lourde ou très lourde
-(Chauffage divisé)
+Dans les tableaux ci-dessous, « min. » signifie « minimum de température », « détection » signifie « détection de présence » et « Régulation prédictive » désigne un chauffage piloté par un algorithme de régulation prédictif.
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) | Type Chauffage             | Absent | Central sans <br> minimum de <br>température | Central avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température et <br> détection de <br> présence |
-| ------------------------------------------------------------ | -------------------------- | :----: | :------------------------------------------: | :------------------------------------------: | :--------------------------------------------: | :-------------------------------------------------------------------------------: |
-| **Avec**                                                     | Air soufflé                |  0,86  |                     0,85                     |                     0,83                     |                      0,80                      |                                       0,78                                        |
-| **Avec**                                                     | Radiateur / <br>Convecteur |  0,86  |                     0,85                     |                     0,83                     |                      0,80                      |                                       0,78                                        |
-| **Avec**                                                     | Plafond chauffant          |  0,86  |                     0,85                     |                     0,83                     |                      0,80                      |                                       0,78                                        |
-| **Avec**                                                     | Plancher chauffant         |  0,92  |                     0,91                     |                     0,90                     |                      0,88                      |                                         -                                         |
+%% Arrêté du 7 décembre 2026 (partie 8, V, 1°) : tableau remplacé par le tableau 1 de l'annexe II. %%
 
-### Chauffage central
-#### Inertie légère ou moyenne
+| Chauffage | Régulation par pièce | Émetteur | Absent | Central sans min. | Central avec min. | Par pièce avec min. | Par pièce avec min. + détection | Régulation prédictive |
+| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Divisé | Oui | Air soufflé | 0,84 | 0,83 | 0,81 | 0,77 | 0,75 | 0,73 |
+| Divisé | Oui | Radiateur / Convecteur | 0,84 | 0,83 | 0,81 | 0,77 | 0,75 | 0,73 |
+| Divisé | Oui | Plafond chauffant | 0,84 | 0,83 | 0,81 | 0,77 | 0,75 | 0,73 |
+| Divisé | Oui | Plancher chauffant | 0,90 | 0,89 | 0,88 | 0,86 | - | 0,82 |
+| Central | Oui | Air soufflé | 0,86 | 0,85 | 0,83 | 0,79 | 0,77 | 0,75 |
+| Central | Oui | Radiateur | 0,88 | 0,87 | 0,85 | 0,82 | 0,80 | 0,78 |
+| Central | Oui | Plafond chauffant | 0,88 | 0,87 | 0,85 | 0,82 | 0,80 | 0,78 |
+| Central | Oui | Plancher chauffant | 0,90 | 0,89 | 0,88 | 0,86 | - | 0,82 |
+| Central | Non | Air soufflé | 0,90 | 0,89 | 0,87 | - | - | - |
+| Central | Non | Radiateur | 0,91 | 0,90 | 0,88 | - | - | - |
+| Central | Non | Plafond chauffant | 0,91 | 0,90 | 0,88 | - | - | - |
+| Central | Non | Plancher chauffant | 0,92 | 0,91 | 0,90 | - | - | - |
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) | Type Chauffage             | Absent | Central sans <br> minimum de <br>température | Central avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température et <br> détection de <br> présence |
-| ------------------------------------------------------------ | -------------------------- | :----: | :------------------------------------------: | :------------------------------------------: | :--------------------------------------------: | :-------------------------------------------------------------------------------: |
-| **Avec**                                                     | Air soufflé                |  0,86  |                     0,85                     |                     0,83                     |                      0,79                      |                                       0,77                                        |
-| **Avec**                                                     | Radiateur / <br>Convecteur |  0,88  |                     0,87                     |                     0,85                     |                      0,82                      |                                       0,80                                        |
-| **Avec**                                                     | Plafond chauffant          |  0,88  |                     0,87                     |                     0,85                     |                      0,82                      |                                       0,80                                        |
-| **Avec**                                                     | Plancher chauffant         |  0,90  |                     0,89                     |                     0,88                     |                      0,86                      |                                         -                                         |
-| **Sans**                                                     | Air soufflé                |  0,90  |                     0,89                     |                     0,87                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Radiateur                  |  0,91  |                     0,90                     |                     0,88                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Plafond chauffant          |  0,91  |                     0,90                     |                     0,88                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Plancher chauffant         |  0,92  |                     0,91                     |                     0,90                     |                       -                        |                                                                                   |
+### Inertie lourde ou très lourde
 
-#### Inertie lourde ou très lourde
-(Chauffage central)
+%% Arrêté du 7 décembre 2026 (partie 8, V, 2°) : tableau 2 de l'annexe II inséré. %%
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) | Type Chauffage         | Absent | Central sans <br> minimum de <br>température | Central avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température | Par pièce avec <br> minimum de <br>température et <br> détection de <br> présence |
-| ------------------------------------------------------------ | ---------------------- | :----: | :------------------------------------------: | :------------------------------------------: | :--------------------------------------------: | :-------------------------------------------------------------------------------: |
-| **Avec**                                                     | Air soufflé            |  0,88  |                     0,87                     |                     0,85                     |                      0,82                      |                                       0,80                                        |
-| **Avec**                                                     | Radiateur / Convecteur |  0,90  |                     0,89                     |                     0,87                     |                      0,85                      |                                       0,82                                        |
-| **Avec**                                                     | Plafond chauffant      |  0,90  |                     0,89                     |                     0,87                     |                      0,85                      |                                       0,82                                        |
-| **Avec**                                                     | Plancher chauffant     |  0,92  |                     0,91                     |                     0,90                     |                      0,88                      |                                         -                                         |
-| **Sans**                                                     | Air soufflé            |  0,91  |                     0,91                     |                     0,89                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Radiateur              |  0,93  |                     0,92                     |                     0,90                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Plafond chauffant      |  0,93  |                     0,92                     |                     0,90                     |                       -                        |                                                                                   |
-| **Sans**                                                     | Plancher chauffant     |  0,94  |                     0,93                     |                     0,92                     |                       -                        |                                                                                   |
+| Chauffage | Régulation par pièce | Émetteur | Absent | Central sans min. | Central avec min. | Par pièce avec min. | Par pièce avec min. + détection | Régulation prédictive |
+| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Divisé | Oui | Air soufflé | 0,86 | 0,85 | 0,83 | 0,80 | 0,78 | 0,76 |
+| Divisé | Oui | Radiateur / Convecteur | 0,86 | 0,85 | 0,83 | 0,80 | 0,78 | 0,76 |
+| Divisé | Oui | Plafond chauffant | 0,86 | 0,85 | 0,83 | 0,80 | 0,78 | 0,76 |
+| Divisé | Oui | Plancher chauffant | 0,92 | 0,91 | 0,90 | 0,88 | - | 0,84 |
+| Central | Oui | Air soufflé | 0,88 | 0,87 | 0,85 | 0,82 | 0,80 | 0,78 |
+| Central | Oui | Radiateur | 0,90 | 0,89 | 0,87 | 0,85 | 0,82 | 0,81 |
+| Central | Oui | Plafond chauffant | 0,90 | 0,89 | 0,87 | 0,85 | 0,82 | 0,81 |
+| Central | Oui | Plancher chauffant | 0,92 | 0,91 | 0,90 | 0,88 | - | 0,84 |
+| Central | Non | Air soufflé | 0,91 | 0,91 | 0,89 | - | - | - |
+| Central | Non | Radiateur | 0,93 | 0,92 | 0,90 | - | - | - |
+| Central | Non | Plafond chauffant | 0,93 | 0,92 | 0,90 | - | - | - |
+| Central | Non | Plancher chauffant | 0,94 | 0,93 | 0,92 | - | - | - |
 
 Une maison individuelle branchée sur un réseau collectif de fourniture d'énergie pour le chauffage sera traitée comme une maison individuelle avec un chauffage individuel central.
 
-## Facteur I0 Pour les immeubles collectifs avec chauffage individuel
+## Facteur I0 - immeubles collectifs avec chauffage individuel
 
-### Chauffage *individuel* et divisé
+%% Arrêté du 7 décembre 2026 (partie 8, V, 3°) : tableau remplacé par le tableau 3 de l'annexe II. %%
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) |                      | Absent | Central sans <br> minimum de <br>température <br> | Central avec <br> minimum de  température <br> | Par pièce avec <br> minimum de  température <br> | Par pièce avec minimum <br> de température et <br> détection de présence <br> |
-| ------------------------------------------------------------ | -------------------- | :----: | :-----------------------------------------------: | :--------------------------------------------: | :----------------------------------------------: | :---------------------------------------------------------------------------: |
-| **Avec**                                                     | Air soufflé          |  0,90  |                       0,89                        |                      0,88                      |                       0,86                       |                                     0,83                                      |
-| **Avec**                                                     | Radiateur/Convecteur |  0,90  |                       0,89                        |                      0,88                      |                       0,86                       |                                     0,83                                      |
-| **Avec**                                                     | Plafond chauffant    |  0,90  |                       0,89                        |                      0,88                      |                       0,86                       |                                     0,83                                      |
-| **Avec**                                                     | Plancher chauffant   |  0,95  |                       0,94                        |                      0,93                      |                       0,91                       |                                       -                                       |
+| Chauffage | Régulation par pièce | Émetteur | Absent | Central sans min. | Central avec min. | Par pièce avec min. | Par pièce avec min. + détection | Régulation prédictive |
+| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Divisé | Oui | Air soufflé | 0,90 | 0,89 | 0,88 | 0,86 | 0,83 | 0,82 |
+| Divisé | Oui | Radiateur / Convecteur | 0,90 | 0,89 | 0,88 | 0,86 | 0,83 | 0,82 |
+| Divisé | Oui | Plafond chauffant | 0,90 | 0,89 | 0,88 | 0,86 | 0,83 | 0,82 |
+| Divisé | Oui | Plancher chauffant | 0,95 | 0,94 | 0,93 | 0,91 | - | 0,86 |
+| Central | Oui | Air soufflé | 0,91 | 0,90 | 0,89 | 0,87 | 0,84 | 0,83 |
+| Central | Oui | Radiateur | 0,93 | 0,92 | 0,91 | 0,89 | 0,86 | 0,85 |
+| Central | Oui | Plafond chauffant | 0,93 | 0,92 | 0,91 | 0,89 | 0,86 | 0,85 |
+| Central | Oui | Plancher chauffant | 0,95 | 0,94 | 0,93 | 0,91 | - | 0,86 |
+| Central | Non | Air soufflé | 0,95 | 0,94 | 0,93 | - | - | - |
+| Central | Non | Radiateur | 0,96 | 0,95 | 0,94 | - | - | - |
+| Central | Non | Plafond chauffant | 0,96 | 0,95 | 0,94 | - | - | - |
+| Central | Non | Plancher chauffant | 0,97 | 0,96 | 0,95 | - | - | - |
 
-### Chauffage *individuel* et central
+## Facteur I0 - immeubles collectifs avec chauffage collectif
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) |                    | Absent | Central sans <br> minimum de <br>température <br> | Central avec <br> minimum de  température <br> | Par pièce avec <br> minimum de  température <br> | Par pièce avec minimum <br> de température et <br> détection de présence <br> |
-| :----------------------------------------------------------: | :----------------: | :----: | :-----------------------------------------------: | :--------------------------------------------: | :----------------------------------------------: | :---------------------------------------------------------------------------: |
-|                           **Avec**                           |    Air soufflé     |  0,91  |                       0,90                        |                      0,89                      |                       0,87                       |                                     0,84                                      |
-|                           **Avec**                           |     Radiateur      |  0,93  |                       0,92                        |                      0,91                      |                       0,89                       |                                     0,86                                      |
-|                           **Avec**                           | Plafond chauffant  |  0,93  |                       0,92                        |                      0,91                      |                       0,89                       |                                     0,86                                      |
-|                           **Avec**                           | Plancher chauffant |  0,95  |                       0,94                        |                      0,93                      |                       0,91                       |                                       -                                       |
-|                           **Sans**                           |    Air soufflé     |  0,95  |                       0,94                        |                      0,93                      |                        -                         |                                       -                                       |
-|                           **Sans**                           |     Radiateur      |  0,96  |                       0,95                        |                      0,94                      |                        -                         |                                       -                                       |
-|                           **Sans**                           | Plafond chauffant  |  0,96  |                       0,95                        |                      0,94                      |                        -                         |                                       -                                       |
-|                           **Sans**                           | Plancher chauffant |  0,97  |                       0,96                        |                      0,95                      |                        -                         |                                       -                                       |
-
-## Facteur I0 Pour les immeubles collectifs avec chauffage collectif
 ### Absence de comptage individuel
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) |  Type d'émetteurs  | Absent | Central collectif | Central collectif avec détection de présence |
-| :----------------------------------------------------------: | :----------------: | :----: | :---------------: | :------------------------------------------: |
-|                           **Avec**                           |    Air soufflé     |  1,01  |       0,99        |                     0,96                     |
-|                           **Avec**                           |     Radiateur      |  1,03  |       1,01        |                     0,98                     |
-|                           **Avec**                           | Plafond chauffant  |  1,03  |       1,01        |                     0,98                     |
-|                           **Avec**                           | Plancher chauffant |  1,05  |       1,03        |                                              |
-|                           **Sans**                           |    Air soufflé     |  1,03  |       1,01        |                                              |
-|                           **Sans**                           |     Radiateur      |  1,05  |       1,03        |                                              |
-|                           **Sans**                           | Plafond chauffant  |  1,05  |       1,03        |                                              |
-|                           **Sans**                           | Plancher chauffant |  1,07  |       1,05        |                                              |
-   
+%% Arrêté du 7 décembre 2026 (partie 8, V, 4°) : tableau remplacé par le tableau 4 de l'annexe II (partie « Absence de comptage individuel »). %%
+
+| Chauffage | Régulation par pièce | Émetteur | Absent | Central collectif | Central collectif + détection | Régulation prédictive |
+| --- | --- | --- | :---: | :---: | :---: | :---: |
+| Central | Oui | Air soufflé | 1,01 | 0,99 | 0,96 | 0,94 |
+| Central | Oui | Radiateur | 1,03 | 1,01 | 0,98 | 0,96 |
+| Central | Oui | Plafond chauffant | 1,03 | 1,01 | 0,98 | 0,96 |
+| Central | Oui | Plancher chauffant | 1,05 | 1,03 | - | 0,98 |
+| Central | Non | Air soufflé | 1,03 | 1,01 | - | 0,96 |
+| Central | Non | Radiateur | 1,05 | 1,03 | - | 0,98 |
+| Central | Non | Plafond chauffant | 1,05 | 1,03 | - | 0,98 |
+| Central | Non | Plancher chauffant | 1,07 | 1,05 | - | 1,00 |
+
 ### Présence d'un comptage individuel
 
-| Type de Régulation (AVEC ou SANS régulation pièce par pièce) |  Type d'émetteurs  | Absent | Central collectif | Central collectif avec détection de présence |
-| :----------------------------------------------------------: | :----------------: | :----: | :---------------: | :------------------------------------------: |
-|                             Avec                             |    Air soufflé     |  0,93  |       0,91        |                     0,88                     |
-|                             Avec                             |     Radiateur      |  0,95  |       0,93        |                     0,90                     |
-|                             Avec                             | Plafond chauffant  |  0,95  |       0,93        |                     0,90                     |
-|                             Avec                             | Plancher chauffant |  0,97  |       0,95        |                                              |
-|                             Sans                             |    Air soufflé     |  0,95  |       0,93        |                                              |
-|                             Sans                             |     Radiateur      |  0,97  |       0,95        |                                              |
-|                             Sans                             | Plafond chauffant  |  0,97  |       0,95        |                                              |
-|                             Sans                             | Plancher chauffant |  0,99  |       0,97        |                                              |
+%% Arrêté du 7 décembre 2026 (partie 8, V, 4°) : tableau remplacé par le tableau 4 de l'annexe II (partie « Présence d'un comptage individuel »). %%
+
+| Chauffage | Régulation par pièce | Émetteur | Absent | Central collectif | Central collectif + détection | Régulation prédictive |
+| --- | --- | --- | :---: | :---: | :---: | :---: |
+| Central | Oui | Air soufflé | 0,93 | 0,91 | 0,88 | 0,86 |
+| Central | Oui | Radiateur | 0,95 | 0,93 | 0,90 | 0,88 |
+| Central | Oui | Plafond chauffant | 0,95 | 0,93 | 0,90 | 0,88 |
+| Central | Oui | Plancher chauffant | 0,97 | 0,95 | - | 0,90 |
+| Central | Non | Air soufflé | 0,95 | 0,93 | - | 0,88 |
+| Central | Non | Radiateur | 0,97 | 0,95 | - | 0,90 |
+| Central | Non | Plafond chauffant | 0,97 | 0,95 | - | 0,90 |
+| Central | Non | Plancher chauffant | 0,99 | 0,97 | - | 0,92 |
 
 En immeuble collectif, le chauffage mixte, c'est-à-dire dont une partie est facturée collectivement et une autre individuellement, est traité au niveau de l'intermittence comme un système collectif avec comptage individuel.
 
 Seule l'intermittence de l'appoint est prise en compte sur les installations base + appoint. Une régulation zonale peut être considérée comme une régulation pièce par pièce.
 
+%% Arrêté du 7 décembre 2026 (partie 8, V, 5° et 6°) : ajout de la puce « Piloté par un algorithme de régulation prédictif du chauffage » à la fin des sous-listes « En chauffage individuel » et « En chauffage collectif ». %%
 L'équipement d'intermittence peut être :
 
 - En chauffage individuel
@@ -148,10 +138,12 @@ L'équipement d'intermittence peut être :
 		- Centralement un ralenti ou un abaissement de température fixe, non modifiable par l'occupant, ainsi que la fonction hors gel ;
 		- Centralement un ralenti ou un abaissement de température au choix de l'occupant ;
 	- Pièce par pièce avec minimum de température : équipement permettant d'obtenir par pièce un ralenti ou un abaissement de température fixe, non modifiable par l'occupant.
+	- Piloté par un algorithme de régulation prédictif du chauffage : équipement de contrôle adaptatif de l'activation. Une fonction d'anticipation permettant d'activer le chauffage de façon optimale pour atteindre la température de consigne de la zone au moment souhaité. Cet équipement est capable d'adapter la consommation de chauffage du logement en fonction des prévisions météo.
 
 - En chauffage collectif
 	- Absent : pas de réduit de nuit ;
 	- Central collectif : possibilité de ralenti de nuit.
+	- Piloté par un algorithme de régulation prédictif du chauffage : équipement de contrôle adaptatif de l'activation. Une fonction d'anticipation permettant d'activer le chauffage de façon optimale pour atteindre la température de consigne de la zone au moment souhaité. Cet équipement est capable d'adapter la consommation de chauffage du logement en fonction des prévisions météo.
 
 Un plancher chauffant avec une régulation zone jour/zone nuit peut être associée à une régulation pièce par pièce.
 
