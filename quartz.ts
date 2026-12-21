@@ -16,6 +16,21 @@ componentRegistry.setOptionOverrides("@quartz-community/folder-page", {
     titleOf(f1).localeCompare(titleOf(f2), undefined, { numeric: true, sensitivity: "base" }),
 })
 
+// Menu de gauche : la rubrique « Évolutions et suivi » tout en haut, puis l'ordre
+// naturel par titre (1, 2, … 10, 11). La fonction est envoyée telle quelle au
+// navigateur : elle ne doit utiliser aucune variable extérieure.
+componentRegistry.setOptionOverrides("@quartz-community/explorer", {
+  // Écrite avec new Function pour que son texte arrive intact dans le navigateur.
+  sortFn: new Function(
+    "a",
+    "b",
+    `const rang = (n) => (n.slugSegment === "evolutions-et-suivi" ? 0 : 1)
+    const d = rang(a) - rang(b)
+    if (d !== 0) return d
+    return (a.displayName || "").localeCompare(b.displayName || "", undefined, { numeric: true, sensitivity: "base" })`,
+  ),
+})
+
 const config = await loadQuartzConfig()
 export default config
 export const layout = await loadQuartzLayout({

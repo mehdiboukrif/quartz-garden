@@ -252,3 +252,19 @@
   --border: #b38f00;
   --bg: #4a3f0a;
 }
+
+// Encadré de la page d'accueil (titre seul, sans contenu) : compact, surtout
+// sur mobile.
+.callout[data-callout="maj2027"]:not(:has(.callout-content)) {
+  padding: 0.4rem 0.75rem;
+
+  & .callout-title {
+    padding: 0.2rem 0;
+  }
+
+  & .callout-title-inner {
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
