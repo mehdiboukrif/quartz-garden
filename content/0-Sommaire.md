@@ -8,6 +8,10 @@ Dernière mise à jour - ==Janvier 2027==
 
 %% Arrêté du 7 décembre 2026, article 1er, I : « Octobre 2021 » remplacé par « Janvier 2027 ». %%
 
+> [!maj2027] Mise à jour de janvier 2027
+> - [[Modifications de janvier 2027]] : ce qui a changé, page par page
+> - [[Évolutions et suivi]] : toutes les évolutions de la méthode et du DPE
+
 - [[00-Arrêté du 8 octobre 2021]]
 - [[1-Méthode]]
 - [[2-Besoin de chauffage]]

@@ -26,7 +26,12 @@ export const layout = await loadQuartzLayout({
       // Pages d'introduction des chapitres remises dans le menu (voir le composant)
       ExplorerChapterPages(),
     ],
-    // Pied de page « Slowtherm © année »
-    footer: [SiteFooter({ text: "Slowtherm" })],
+    // Pied de page « Mehdi Boukrif © année », lien vers le profil LinkedIn
+    footer: [
+      SiteFooter({
+        text: "Mehdi Boukrif",
+        url: "https://www.linkedin.com/in/mehdi-boukrif-lille/",
+      }),
+    ],
   },
 })

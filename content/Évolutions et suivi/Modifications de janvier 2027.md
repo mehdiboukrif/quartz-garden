@@ -1,17 +1,17 @@
 ---
-title: Relecture des modifications 2027 (temporaire)
+title: Modifications de janvier 2027
 ---
 
-# Relecture des modifications 2027 (page temporaire)
+# Modifications de la méthode au 1er janvier 2027
 
-> [!maj2027] Page de relecture temporaire
-> Cette page et le surlignage jaune servent à relire l'intégration de l'arrêté du 7 décembre 2026. Ils seront retirés avant la mise en production.
+> [!maj2027] Mise à jour de janvier 2027 : ce qui a changé
+> La méthode 3CL-DPE 2021 a été mise à jour par l'arrêté du 7 décembre 2026, en vigueur au **1er janvier 2027**. Cette page recense toutes les pages concernées, pour se tenir à jour rapidement.
 >
-> Dans les pages : le texte ajouté ou modifié est ==surligné en jaune== ; les formules et passages ajoutés sont dans un encadré jaune « Modifié au 1er janvier 2027 » ; dans les tableaux, les cellules modifiées ou ajoutées sont surlignées, et un encadré jaune signale au-dessus chaque tableau entièrement remplacé.
+> Dans les pages de la méthode : le texte ajouté ou modifié est ==surligné en jaune== ; les formules et passages ajoutés sont dans un encadré jaune « Modifié au 1er janvier 2027 » ; dans les tableaux, les cellules modifiées ou ajoutées sont surlignées, et un encadré jaune signale au-dessus chaque tableau entièrement remplacé. Ce repérage restera en place plusieurs mois.
 
 Synthèse complète de l'arrêté : [[Arrêté du 7 décembre 2026 - Nouvelles technologies]].
 
-## Pages à relire (dans l'ordre de la méthode)
+## Pages modifiées (dans l'ordre de la méthode)
 
 | Point de l'arrêté | Page | Ce qui est surligné |
 | --- | --- | --- |
@@ -41,12 +41,12 @@ Synthèse complète de l'arrêté : [[Arrêté du 7 décembre 2026 - Nouvelles t
 - [[Arrêté du 11 juin 2026 - Transposition DPEB]]
 - [[Arrêté du 19 août 2026 - PEF électricité]]
 
-## Autres corrections de cette version (hors arrêté)
+## Autres corrections de cette version du site (hors arrêté)
 
 - [[9-Consommation de chauffage (Cch)]] : phrase de l'encadré CEREMA complétée (« … il est important de choisir alors les valeurs par défaut. »).
 - [[3-Déperditions GV]], [[3.4.5-Menuiserie et mur]], [[4-Déperditions par renouvellement d'air]] : liens vers des notes non publiées retirés.
 
-## Points d'attention signalés pendant l'intégration
+## Points d'attention
 
 - **4** : l'arrêté écrit **Sref** (surface de référence) dans la nouvelle formule de Qvinf, alors que le reste de la page utilise Sh.
 - **11.3.1** : l'arrêté écrit « Fecs_eg » dans une formule et « Fecs_rceg » dans l'autre ; harmonisé en « Fecs_rceg ».

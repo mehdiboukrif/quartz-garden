@@ -46,6 +46,9 @@ jobs:
           sed -i 's|^  baseUrl: .*|  baseUrl: mehdiboukrif.github.io/quartz-garden-recette|' quartz.config.yaml
       - run: npx quartz build
       - run: node custom/scripts/legacy-redirects.mjs
+      - name: Recette non indexée par les moteurs de recherche
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

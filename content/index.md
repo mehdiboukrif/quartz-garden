@@ -1,9 +1,15 @@
-> [!maj2027] Relecture en cours
-> Mise à jour de la méthode au 1er janvier 2027 : voir [[Relecture des modifications 2027 (temporaire)|la page de relecture des modifications]].
+---
+title: Méthode de calcul 3CL-DPE 2021 expliquée
+description: "La méthode 3CL-DPE 2021, lisible et commentée, à jour de la mise à jour du 1er janvier 2027 (arrêté du 7 décembre 2026) : régulation prédictive, pompes à chaleur, chauffe-eau à commande intelligente, eaux grises, aération."
+---
 
-![[Pasted image 20251119230820.png|500]]
+> [!maj2027] Mise à jour de la méthode : janvier 2027
+> La méthode 3CL-DPE 2021 évolue au **1er janvier 2027** (arrêté du 7 décembre 2026) : régulation prédictive, pompes à chaleur, chauffe-eau à commande intelligente, récupération de chaleur sur eaux grises, aération, climatisation…
+>
+> - **Ce qui a changé, page par page** : [[Modifications de janvier 2027]] (les modifications sont surlignées en jaune dans la méthode)
+> - **Toutes les évolutions de la méthode et du DPE** : [[Évolutions et suivi]]
 
-==Le but de de ce site est de rendre plus lisible et compréhensible la méthode de calcul 3CL 2021.==
+==Le but de ce site est de rendre plus lisible et compréhensible la méthode de calcul 3CL 2021.==
 - Lisible sur mobile
 - Indexation et moteur de recherche pour trouver une info rapidement
 - Système de liens dans les pages, vue graphique des liens et table des matière dans chaque page.

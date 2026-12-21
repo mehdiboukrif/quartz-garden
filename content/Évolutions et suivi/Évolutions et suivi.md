@@ -6,6 +6,9 @@ title: Évolutions et suivi
 
 Cette rubrique suit les textes qui modifient la méthode 3CL-DPE 2021 et le DPE logements. Le reste du site présente la méthode **à jour au 1er janvier 2027** : les modifications de l'arrêté du 7 décembre 2026 y sont intégrées.
 
+> [!maj2027] Mise à jour de janvier 2027
+> Ce qui a changé dans la méthode, page par page : [[Modifications de janvier 2027]].
+
 ## Au 1er janvier 2027
 
 | Texte | Objet | Page |

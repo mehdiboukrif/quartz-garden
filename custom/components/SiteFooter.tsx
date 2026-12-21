@@ -1,4 +1,4 @@
-// Pied de page « Slowtherm © année » (Tickets 3 et 16), sans mention de Quartz.
+// Pied de page « Nom © année », avec lien optionnel (profil LinkedIn), sans mention de Quartz.
 // Le plugin « footer » de Quartz v5 affiche toujours « Créé avec Quartz » :
 // on le remplace par ce composant local.
 import {
@@ -9,6 +9,8 @@ import {
 
 interface Options {
   text: string
+  /** Lien optionnel sur le nom (ex. profil LinkedIn) */
+  url?: string
 }
 
 export default ((opts: Options) => {
@@ -17,7 +19,14 @@ export default ((opts: Options) => {
     return (
       <footer class={displayClass ?? ""}>
         <p>
-          {opts.text} © {year}
+          {opts.url ? (
+            <a href={opts.url} target="_blank" rel="noopener noreferrer">
+              {opts.text}
+            </a>
+          ) : (
+            opts.text
+          )}{" "}
+          © {year}
         </p>
       </footer>
     )

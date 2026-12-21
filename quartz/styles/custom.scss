@@ -236,8 +236,9 @@
 }
 
 // ------------------------------------------------------------------
-// TEMPORAIRE (relecture de la mise à jour 2027) : encadrés jaunes
-// « Modifié au 1er janvier 2027 ». À retirer avec le surlignage.
+// Repérage de la mise à jour de janvier 2027 : encadrés jaunes [!maj2027]
+// (« Modifié au 1er janvier 2027 »). À garder plusieurs mois, puis à retirer
+// avec le surlignage == == des pages concernées.
 // ------------------------------------------------------------------
 .callout[data-callout="maj2027"] {
   --color: #9a6b00;
