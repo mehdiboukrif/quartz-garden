@@ -4,6 +4,8 @@ title: Arrêté du 7 décembre 2026 - Nouvelles technologies
 
 # Arrêté du 7 décembre 2026 : nouvelles technologies dans la méthode 3CL
 
+Depuis de nombreuses années, une actualisation de la méthode était demandée afin de refléter les améliorations et les innovations des fabricants. Une étude du CSTB a été commandée par la DHUP afin d'évaluer la pertinence d'une mise à jour de certaines valeurs et de fournir les données nécessaires pour, finalement, produire cet arrêté.
+
 - **Texte** : arrêté du 7 décembre 2026 modificatif portant mise à jour de la méthode de calcul utilisée pour la réalisation des diagnostics de performance énergétique résidentiels (NOR : VLOL2616581A), publié au Journal officiel du 16 décembre 2026 (texte 44).
 - **Annexes I et II** (nouveau logigramme et nouveaux tableaux) : publiées au Bulletin officiel du ministère de la ville et du logement le 18 décembre 2026.
 - **Entrée en vigueur** : 1er janvier 2027. La méthode devient « Méthode de calcul 3CL-DPE 2021 - Dernière mise à jour : janvier 2027 ».
@@ -44,4 +46,3 @@ Elles concernent l'arrêté du 31 mars 2021 relatif au DPE, pas la méthode de c
 
 - [Légifrance : arrêté du 7 décembre 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260856) (JO du 16 décembre 2026, texte 44 sur 120).
 - [Bulletin officiel : annexes à l'arrêté du 7 décembre 2026](https://www.bulletin-officiel.developpement-durable.gouv.fr/notice?id=Bulletinofficiel-0034879) (18 décembre 2026).
-- Présentation DHUP / Ademe / CSTB, comité Audit énergétique du 17 décembre 2026.
