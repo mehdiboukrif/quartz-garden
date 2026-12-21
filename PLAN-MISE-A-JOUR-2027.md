@@ -2,6 +2,12 @@
 
 _Rédigé le 21 décembre 2026._
 
+## Mise en production effectuée le 21 décembre 2026
+
+La mise à jour de janvier 2027 est en ligne sur www.methode3cl.com depuis le 21 décembre 2026 (commit `351a6248` sur `main`), à la demande de l'auteur, avant l'entrée en vigueur du 1er janvier 2027 (l'encadré d'accueil et les mentions « Modifié au 1er janvier 2027 » l'indiquent).
+
+**Retour à la version précédente** (méthode d'octobre 2021, site v5) : GitHub → Actions → « Deploy Quartz site to GitHub Pages » → Run workflow, champ `ref` = `bd45ad92`.
+
 ## Objectif
 
 Publier sur www.methode3cl.com la méthode à jour au 1er janvier 2027, en rendant les changements **faciles à repérer** pendant plusieurs mois (surlignage jaune, encadrés, page « Modifications de janvier 2027 »), et communiquer dessus sur LinkedIn et Facebook.
